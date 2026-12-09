@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use AudioCSV in academic work, please cite this software."
+title: "AudioCSV: accessible sonification of CSV data through pitch and stereo position"
+version: 0.2.3
+date-released: 2026-11-26
+authors:
+  - family-names: "Adriano"
+    given-names: "Sofia"
+license: MIT
+repository-code: "https://github.com/REPLACE_WITH_OWNER/audiocsv"
+keywords:
+  - sonification
+  - auditory display
+  - accessibility
+  - blind and low vision
+  - data exploration
+  - Python

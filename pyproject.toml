@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audiocsv"
+version = "0.2.3"
+description = "Accessible sonification of numeric CSV data through pitch and stereo position, with a speech-driven interface."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Sofia Adriano"}]
+keywords = ["sonification", "accessibility", "auditory display", "blind", "low vision", "CSV", "data exploration"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Natural Language :: English",
+    "Natural Language :: Italian",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Adaptive Technologies",
+    "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = ["numpy>=1.23", "pandas>=1.5"]
+
+[project.optional-dependencies]
+interactive = ["pygame>=2.5", "pyttsx3>=2.90", "pyo>=1.0"]
+flac = ["soundfile>=0.12"]
+docs = ["sphinx>=7"]
+dev = ["pytest>=7.0", "pytest-cov>=4", "ruff>=0.5", "soundfile>=0.12", "mido>=1.3", "build>=1"]
+
+[project.urls]
+Homepage = "https://github.com/REPLACE_WITH_OWNER/audiocsv"
+Documentation = "https://audiocsv.readthedocs.io"
+Issues = "https://github.com/REPLACE_WITH_OWNER/audiocsv/issues"
+Changelog = "https://github.com/REPLACE_WITH_OWNER/audiocsv/blob/main/CHANGELOG.md"
+
+[project.scripts]
+audiocsv = "audiocsv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["src", "tests"]
+addopts = "--doctest-modules --import-mode=importlib"
+filterwarnings = [
+    "error::DeprecationWarning:audiocsv.*",
+    "ignore:pkg_resources is deprecated:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["audiocsv"]
+omit = ["*/__main__.py"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
+ignore = ["SIM105", "B904"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/audiocsv/i18n.py" = ["E501"]
+"tests/*" = ["E501"]

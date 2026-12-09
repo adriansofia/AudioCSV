@@ -1,0 +1,30 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "AudioCSV",
+  "description": "Accessible Python software for sonification of CSV data through pitch and stereo position, with a speech-driven interface for blind and low-vision users and deterministic WAV, FLAC and MIDI export.",
+  "version": "0.2.3",
+  "dateModified": "2026-11-26",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python >=3.10",
+  "operatingSystem": ["Linux", "Windows", "macOS"],
+  "license": "https://spdx.org/licenses/MIT.html",
+  "codeRepository": "https://github.com/REPLACE_WITH_OWNER/audiocsv",
+  "issueTracker": "https://github.com/REPLACE_WITH_OWNER/audiocsv/issues",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Sofia",
+      "familyName": "Adriano"
+    }
+  ],
+  "softwareRequirements": [
+    "numpy >=1.23",
+    "pandas >=1.5",
+    "soundfile >=0.12; optional flac extra",
+    "pygame >=2.5; optional interactive extra",
+    "pyttsx3 >=2.90; optional interactive extra",
+    "pyo >=1.0; optional interactive extra"
+  ],
+  "keywords": ["sonification", "auditory display", "accessibility", "blind and low vision", "data exploration", "Python"]
+}
